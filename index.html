@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arisan Spin Putar Syariah</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  color: #17324d;
+  text-align: center;
+}
+header {
+  background: #123b32;
+  color: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+h1 { margin: 5px; }
+.amount {
+  font-size: 30px;
+  font-weight: bold;
+  margin: 15px;
+}
+main {
+  max-width: 650px;
+  margin: 25px auto;
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 3px 15px #0001;
+}
+textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+button {
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #147653;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+}
+button:disabled { opacity: .5; }
+#wheel {
+  width: min(280px, 75vw);
+  height: min(280px, 75vw);
+  border-radius: 50%;
+  border: 8px solid #d6a944;
+  margin: 25px auto;
+  background: conic-gradient(
+    #176b52 0deg 60deg,
+    #e7b84c 60deg 120deg,
+    #24558a 120deg 180deg,
+    #b94b45 180deg 240deg,
+    #176b52 240deg 300deg,
+    #e7b84c 300deg 360deg
+  );
+  transition: transform 5s cubic-bezier(.15,.75,.15,1);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+}
+#result {
+  font-size: 23px;
+  font-weight: bold;
+  color: #147653;
+  margin: 20px;
+}
+li { padding: 8px; text-align: left; }
+footer { margin: 25px; color: #777; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ARISAN SPIN PUTAR SYARIAH</h1>
+  <div class="amount">Rp10.000.000</div>
+  <p>PUTARAN KETIGA</p>
+</header>
+
+<main>
+  <h2>Daftar Anggota Arisan</h2>
+  <p>Masukkan satu nama pada setiap baris.</p>
+  <textarea id="names" placeholder="Contoh:
+Supratman
+Anggota 2
+Anggota 3"></textarea>
+
+  <div id="wheel">ARISAN</div>
+
+  <button id="spin" onclick="spin()">MULAI SPIN</button>
+
+  <div id="result">Menunggu pelotingan...</div>
+
+  <hr>
+  <h2>Riwayat Pelotingan</h2>
+  <ol id="history"></ol>
+</main>
+
+<footer>
+  Website Arisan Spin Putar Syariah
+</footer>
+
+<script>
+let spinning = false;
+let rotation = 0;
+
+function spin() {
+  if (spinning) return;
+
+  const names = document.getElementById("names")
+    .value.split("\n")
+    .map(n => n.trim())
+    .filter(n => n !== "");
+
+  if (names.length < 2) {
+    alert("Masukkan minimal dua nama anggota.");
+    return;
+  }
+
+  spinning = true;
+  document.getElementById("spin").disabled = true;
+
+  const winnerIndex = Math.floor(Math.random() * names.length);
+  const winner = names[winnerIndex];
+
+  rotation += 1800 + Math.random() * 360;
+  document.getElementById("wheel").style.transform =
+    rotate(${rotation}deg);
+
+  setTimeout(() => {
+    document.getElementById("result").textContent =
+      "SELAMAT! " + winner;
+
+    const item = document.createElement("li");
+    item.textContent = new Date().toLocaleString("id-ID")
+      + " — " + winner;
+
+    document.getElementById("history").prepend(item);
+
+    spinning = false;
+    document.getElementById("spin").disabled = false;
+  }, 5100);
+}
+</script>
+
+</body>
+</html>
